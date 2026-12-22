@@ -1,0 +1,7 @@
+:HL["/phraseo-comparaison/_next/static/chunks/098ok3uul50dw.css","style"]
+:HL["/phraseo-comparaison/_next/static/media/db545dba463279ae-s.p.1cp9-4nby68jc.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/phraseo-comparaison/_next/static/chunks/0sf8a0fg1-urq.css","style"]
+:HL["/phraseo-comparaison/_next/static/chunks/3yjuuauvxu8j4.css","style"]
+2:[["children",{"s":"__PAGE__","h":160}]]
+1:[["children",{"s":"la-portee","h":96,"c":"$Q2"}]]
+0:{"b":"73TwrZaPlNoZ3P-D50baW","t":{"t":{"s":"","h":80,"c":"$Q1"}}}

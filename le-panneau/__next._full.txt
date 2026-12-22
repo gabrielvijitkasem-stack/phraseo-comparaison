@@ -1,0 +1,29 @@
+1:"$Sreact.fragment"
+2:"/phraseo-comparaison/_next/static/chunks/11-l5579muyu3.js"
+3:I[70398,["$2"],"default"]
+4:I[1004,["$2"],"default"]
+8:"$Sreact.suspense"
+9:"/phraseo-comparaison/_next/static/chunks/38so8hyxft8-v.js"
+a:"/phraseo-comparaison/_next/static/chunks/17szioj-pt4ok.js"
+b:"/phraseo-comparaison/_next/static/chunks/38uyy4-hsf8f0.js"
+c:I[27025,["$2","$9","$a","$b"],"Ecran"]
+d:I[58271,["$2"],"OutletBoundary"]
+f:"ViewportBoundary"
+10:I[58271,["$2"],"$f"]
+12:"MetadataBoundary"
+13:I[58271,["$2"],"$12"]
+15:I[14260,["$2"],"default",1]
+:HL["/phraseo-comparaison/_next/static/chunks/098ok3uul50dw.css","style"]
+:HL["/phraseo-comparaison/_next/static/media/db545dba463279ae-s.p.1cp9-4nby68jc.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/phraseo-comparaison/_next/static/media/ff0a690452bfd4f5-s.p.07m19b7gifklb.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/phraseo-comparaison/_next/static/chunks/3hrd4lt7jjb3x.css","style"]
+:HL["/phraseo-comparaison/_next/static/chunks/0sf8a0fg1-urq.css","style"]
+6:X
+7:[["children",{"s":"__PAGE__","h":512,"d":{"r":["$","$1","c",{"children":[["$","div",null,{"className":"Htx6Ta_variable","style":{"display":"contents"},"children":["$","$8",null,{"children":["$","$Lc",null,{}]}]}],[["$","link","0",{"rel":"stylesheet","href":"/phraseo-comparaison/_next/static/chunks/3hrd4lt7jjb3x.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}],["$","link","1",{"rel":"stylesheet","href":"/phraseo-comparaison/_next/static/chunks/0sf8a0fg1-urq.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}],["$","script","script-0",{"src":"/phraseo-comparaison/_next/static/chunks/38so8hyxft8-v.js","async":true,"nonce":"$undefined"}],["$","script","script-1",{"src":"/phraseo-comparaison/_next/static/chunks/17szioj-pt4ok.js","async":true,"nonce":"$undefined"}],["$","script","script-2",{"src":"/phraseo-comparaison/_next/static/chunks/38uyy4-hsf8f0.js","async":true,"nonce":"$undefined"}]],["$","$Ld",null,{"children":["$","$8",null,{"name":"Next.MetadataOutlet","children":"$@e"}]}]]}],"p":false,"v":null}}]]
+5:[["children",{"s":"le-panneau","h":512,"d":{"r":["$","$1","c",{"children":[null,["$","$L3",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L4",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":"$undefined","forbidden":"$undefined","unauthorized":"$undefined"}]]}],"p":false,"v":"$6"},"c":"$Q7"}]]
+0:{"P":null,"c":["","le-panneau",""],"q":"","i":false,"t":{"t":{"s":"","h":528,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/phraseo-comparaison/_next/static/chunks/098ok3uul50dw.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}],["$","script","script-0",{"src":"/phraseo-comparaison/_next/static/chunks/11-l5579muyu3.js","async":true,"nonce":"$undefined"}]],["$","html",null,{"lang":"fr","className":"h-full antialiased","children":["$","body",null,{"className":"flex min-h-full flex-col","children":["$","div",null,{"className":"flex flex-1 flex-col","children":["$","$L3",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L4",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":[[["$","title",null,{"children":"404: This page could not be found."}],["$","div",null,{"style":{"fontFamily":"system-ui,\"Segoe UI\",Roboto,Helvetica,Arial,sans-serif,\"Apple Color Emoji\",\"Segoe UI Emoji\"","height":"100vh","textAlign":"center","display":"flex","flexDirection":"column","alignItems":"center","justifyContent":"center"},"children":["$","div",null,{"children":[["$","style",null,{"dangerouslySetInnerHTML":{"__html":"body{color:#000;background:#fff;margin:0}.next-error-h1{border-right:1px solid rgba(0,0,0,.3)}@media (prefers-color-scheme:dark){body{color:#fff;background:#000}.next-error-h1{border-right:1px solid rgba(255,255,255,.3)}}"}}],["$","h1",null,{"className":"next-error-h1","style":{"display":"inline-block","margin":"0 20px 0 0","padding":"0 23px 0 0","fontSize":24,"fontWeight":500,"verticalAlign":"top","lineHeight":"49px"},"children":404}],["$","div",null,{"style":{"display":"inline-block"},"children":["$","h2",null,{"style":{"fontSize":14,"fontWeight":400,"lineHeight":"49px","margin":0},"children":"This page could not be found."}]}]]}]}]],[]],"forbidden":"$undefined","unauthorized":"$undefined"}]}]}]}]]}],"p":false,"v":null},"c":"$Q5"},"h":{"r":["$","$1","h",{"children":[null,["$","$L10",null,{"children":"$L11"}],["$","$L13",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$8",null,{"name":"Next.Metadata","children":"$L14"}]}],null]}],["$","meta",null,{"name":"next-size-adjust","content":""}]]}],"p":false,"v":null}},"m":"$undefined","G":["$15",[["$","link","0",{"rel":"stylesheet","href":"/phraseo-comparaison/_next/static/chunks/098ok3uul50dw.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}]]],"S":true,"r":"$undefined","s":"$undefined","a":"$undefined","l":"$undefined","p":"$undefined","d":"$undefined","b":"73TwrZaPlNoZ3P-D50baW"}
+6:C
+11:[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}],["$","meta","2",{"name":"theme-color","content":"#07080b"}],["$","meta","3",{"name":"color-scheme","content":"dark"}]]
+16:I[36635,["$2"],"IconMark"]
+e:null
+14:[["$","title","0",{"children":"Phraseo : trois écrans d’entraînement"}],["$","meta","1",{"name":"robots","content":"noindex, nofollow"}],["$","link","2",{"rel":"icon","href":"/phraseo-comparaison/icon.svg?icon.0y4hk-k9ezx32.svg","sizes":"any","type":"image/svg+xml"}],["$","$L16","3",{}]]
