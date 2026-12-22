@@ -6,4 +6,4 @@
 :HL["/phraseo-comparaison/_next/static/chunks/23g-0ks0-cuud.css","style"]
 2:[["children",{"s":"__PAGE__","h":160}]]
 1:[["children",{"s":"le-panneau","h":96,"c":"$Q2"}]]
-0:{"b":"jbigMzlCV5PARx2wMPTBL","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
+0:{"b":"Mr7aTh6akOWB-XlsJZRke","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
