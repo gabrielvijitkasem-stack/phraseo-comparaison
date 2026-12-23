@@ -1,0 +1,706 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <title>Écran d'entraînement : dernière itération fonctionnelle</title>
+    <meta name="robots" content="noindex, nofollow" />
+    <link rel="icon" href="../icon.svg" type="image/svg+xml" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <style>
+      @font-face {
+        font-family: Inter;
+        src: url(inter-latin.woff2) format("woff2");
+        font-weight: 100 900;
+        font-display: swap;
+      }
+      :root {
+        color-scheme: dark;
+        --bg: #08090a;
+        --card: #101112;
+        --line: #232526;
+        --ink: #f7f8f8;
+        --soft: #d0d6e0;
+        --mute: #9a9fa8;
+      }
+      * {
+        box-sizing: border-box;
+        min-width: 0;
+      }
+      html {
+        scroll-padding-top: 24px;
+        scroll-behavior: smooth;
+      }
+      @media (prefers-reduced-motion: reduce) {
+        html {
+          scroll-behavior: auto;
+        }
+      }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--soft);
+        font:
+          16px/1.6 Inter,
+          system-ui,
+          sans-serif;
+        overflow-x: clip;
+      }
+      .page {
+        display: grid;
+        grid-template-columns: 240px minmax(0, 1fr);
+        max-width: 1400px;
+        margin: 0 auto;
+      }
+      nav {
+        position: sticky;
+        top: 0;
+        height: 100vh;
+        overflow: auto;
+        padding: 28px 16px;
+        border-right: 1px solid var(--line);
+        font-size: 14px;
+      }
+      nav b {
+        font-size: 20px;
+        color: var(--ink);
+        letter-spacing: -0.02em;
+      }
+      nav b i {
+        color: #ff5a1f;
+        font-style: normal;
+      }
+      nav p {
+        color: var(--ink);
+        font-weight: 600;
+        margin: 24px 0 6px 10px;
+      }
+      nav a {
+        display: block;
+        padding: 6px 10px;
+        border-radius: 9px;
+        color: var(--mute);
+        text-decoration: none;
+        line-height: 1.35;
+      }
+      nav a:hover,
+      nav a:focus-visible {
+        background: #1a1b1d;
+        color: var(--ink);
+      }
+      main {
+        padding: 56px clamp(16px, 5vw, 72px) 96px;
+      }
+      main > * {
+        max-width: 760px;
+      }
+      main > figure,
+      main > table {
+        max-width: 1040px;
+      }
+      h1,
+      h2,
+      h3,
+      strong {
+        color: var(--ink);
+      }
+      h1 {
+        font-size: clamp(30px, 4vw, 42px);
+        line-height: 1.12;
+        letter-spacing: -0.025em;
+        font-weight: 600;
+        margin: 0 0 20px;
+        text-wrap: balance;
+      }
+      #architecture {
+        margin-top: 112px;
+        padding-top: 56px;
+        border-top: 1px solid var(--line);
+        max-width: 1040px;
+      }
+      h2 {
+        font-size: 26px;
+        line-height: 1.2;
+        letter-spacing: -0.015em;
+        font-weight: 600;
+        margin: 64px 0 14px;
+      }
+      h3 {
+        font-size: 18px;
+        font-weight: 600;
+        margin: 36px 0 10px;
+      }
+      strong {
+        font-weight: 600;
+      }
+      p,
+      ul,
+      ol {
+        margin: 0 0 16px;
+      }
+      ul,
+      ol {
+        padding-left: 22px;
+      }
+      li {
+        margin: 6px 0;
+      }
+      li::marker {
+        color: var(--mute);
+      }
+      a {
+        color: var(--ink);
+      }
+      code {
+        font:
+          14px "JetBrains Mono",
+          monospace;
+        background: #1a1b1d;
+        border-radius: 6px;
+        padding: 1px 6px;
+        overflow-wrap: anywhere;
+      }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        margin: 20px 0 28px;
+        font-size: 15px;
+        line-height: 1.5;
+      }
+      th {
+        text-align: left;
+        color: var(--mute);
+        font-weight: 500;
+        padding: 10px 16px 10px 0;
+        border-bottom: 1px solid #3a3d40;
+        vertical-align: bottom;
+      }
+      td {
+        padding: 12px 16px 12px 0;
+        border-bottom: 1px solid var(--line);
+        vertical-align: top;
+      }
+      td:first-child {
+        color: var(--ink);
+      }
+      figure {
+        margin: 28px 0 24px;
+      }
+      .scroll {
+        overflow-x: auto;
+        border-radius: 16px;
+        border: 1px solid var(--line);
+      }
+      img {
+        display: block;
+        width: 100%;
+        height: auto;
+      }
+      figcaption {
+        color: var(--mute);
+        font-size: 14px;
+        margin-top: 10px;
+      }
+      :focus-visible {
+        outline: 2px solid var(--ink);
+        outline-offset: 2px;
+      }
+      @media (max-width: 1000px) {
+        .page {
+          display: block;
+        }
+        nav {
+          position: static;
+          height: auto;
+          border: 0;
+          border-bottom: 1px solid var(--line);
+        }
+        nav a {
+          padding: 9px 10px;
+        }
+        main {
+          padding-top: 36px;
+        }
+      }
+      @media (max-width: 640px) {
+        .schema img,
+        .photo img {
+          width: 760px;
+          max-width: none;
+        }
+        .stack thead {
+          display: none;
+        }
+        .stack tr {
+          display: grid;
+          padding: 12px 0;
+          border-bottom: 1px solid var(--line);
+        }
+        .stack td {
+          border: 0;
+          padding: 3px 0;
+          display: block;
+        }
+        .stack td:first-child {
+          font-weight: 600;
+        }
+        .stack td:not(:first-child)::before {
+          content: attr(data-l) " : ";
+          color: var(--mute);
+        }
+        .stack td:empty {
+          display: none;
+        }
+        h2 {
+          margin-top: 48px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="page">
+      <nav aria-label="Sommaire">
+        <b>Phraseo<i>.</i></b
+        ><a href="../">Tous les écrans</a>
+        <p>Itération</p>
+        <a href="#iteration-1">Deux faits à connaître d'abord</a><a href="#iteration-2">La composition centrale</a
+        ><a href="#iteration-3">L'historique</a><a href="#iteration-4">La fiche de vol</a><a href="#iteration-5">Les trois niveaux</a
+        ><a href="#iteration-9">La correction</a><a href="#iteration-10">Le mode charge</a><a href="#iteration-11">La voix et le clavier</a
+        ><a href="#iteration-12">Sur téléphone</a><a href="#iteration-13">À valider séparément : la pédagogie</a
+        ><a href="#iteration-14">La suite</a>
+      </nav>
+      <main>
+        <h1 id="iteration">Dernière itération fonctionnelle</h1>
+        <p>
+          23 décembre 2026. Le principe de l'architecture est validé. Sept ajustements étaient demandés avant le rendu graphique. Cette note
+          ne montre que ce qui change. Les schémas restent gris&nbsp;: ils montrent la place et l'ordre, pas le style. Aucun code n'est
+          modifié.
+        </p>
+        <h2 id="iteration-1">Deux faits à connaître d'abord</h2>
+        <ul>
+          <li>
+            <strong>Le maintien pour parler n'existe pas dans l'appli.</strong> Aujourd'hui, l'orbe et la barre d'espace fonctionnent en
+            deux appuis&nbsp;: un pour ouvrir, un pour envoyer. Le maintien n'existait que dans mes prototypes. Je l'ajoute donc, et je
+            garde l'appui actuel.
+          </li>
+          <li>
+            <strong>Les trois niveaux n'existent pas non plus.</strong> L'appli n'a qu'un comportement. Je propose qu'il devienne «
+            Entraînement&nbsp;», sans rien y changer.
+          </li>
+        </ul>
+        <h2 id="iteration-2">1. La composition centrale</h2>
+        <figure class="schema">
+          <div class="scroll" tabindex="0">
+            <img src="1-composition.webp" width="1800" height="1125" alt="Schéma&nbsp;: à vous de parler" loading="lazy" />
+          </div>
+          <figcaption>À vous de parler</figcaption>
+        </figure>
+        <ol>
+          <li><strong>La situation</strong> ouvre la lecture&nbsp;: le lieu, puis l'événement.</li>
+          <li><strong>À gauche, ce que l'élève reçoit.</strong></li>
+          <li>
+            <strong>À droite, ce qu'il répond.</strong> Les deux se lisent côte à côte, comme on vérifie un collationnement. Rien ne
+            s'empile, rien ne défile&nbsp;: ce n'est plus une messagerie.
+          </li>
+          <li>
+            <strong>L'orbe, là où les deux voix se rejoignent.</strong> Elle retrouve à peu près sa taille d'aujourd'hui (186 px, contre
+            180). Sa lumière passe à gauche quand la station parle, et elle ondule quand l'élève parle.
+          </li>
+          <li><strong>Les échanges précédents</strong>, à un clic.</li>
+          <li><strong>La fiche de vol</strong>, triée selon la phase.</li>
+        </ol>
+        <p>L'espace libre sous les messages est réservé à la correction. C'est lui qui permet de ne rien déplacer.</p>
+        <figure class="schema">
+          <div class="scroll" tabindex="0">
+            <img src="1-stabilite.webp" width="1775" height="1880" alt="Schéma&nbsp;: le même message, en quatre moments" loading="lazy" />
+          </div>
+          <figcaption>Le même message, en quatre moments</figcaption>
+        </figure>
+        <p>
+          Mesuré sur ces quatre moments&nbsp;: la situation, le message reçu, la phrase de l'élève et l'orbe gardent la même position, au
+          pixel près.
+        </p>
+        <h2 id="iteration-3">2. L'historique</h2>
+        <figure class="schema">
+          <div class="scroll" tabindex="0">
+            <img src="2-echanges.webp" width="1800" height="1126" alt="Schéma&nbsp;: échanges précédents ouverts" loading="lazy" />
+          </div>
+          <figcaption>Échanges précédents ouverts</figcaption>
+        </figure>
+        <ol>
+          <li><strong>L'historique quitte le centre.</strong> Un bouton l'ouvre et le ferme&nbsp;; il porte le nombre d'échanges.</li>
+          <li>
+            <strong>Il s'ouvre à la place de la fiche et de la carte</strong>, jamais sur l'échange en cours. Il est rangé par phase de vol,
+            avec le résultat de chaque message.
+          </li>
+        </ol>
+        <p>
+          Cliquer sur une phase terminée, à gauche, l'ouvre au bon endroit. Comme aujourd'hui, ces textes vivent dans la page ouverte et ne
+          sont pas enregistrés.
+        </p>
+        <h2 id="iteration-4">3. La fiche de vol</h2>
+        <figure class="schema">
+          <div class="scroll" tabindex="0">
+            <img
+              src="3-fiche-de-vol.webp"
+              width="1475"
+              height="958"
+              alt="Schéma&nbsp;: la fiche selon la phase et le scénario"
+              loading="lazy"
+            />
+          </div>
+          <figcaption>La fiche selon la phase et le scénario</figcaption>
+        </figure>
+        <p>
+          L'ordre vient des messages réels du moteur&nbsp;: en haut, ce que l'élève utilise dans cette phase&nbsp;; dessous, le reste, en
+          plus petit.
+        </p>
+        <table class="stack">
+          <thead>
+            <tr>
+              <th>Phase</th>
+              <th>En premier</th>
+              <th>Ensuite</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td data-l="Phase">Parking, terrain contrôlé</td>
+              <td data-l="En premier">Avion, personnes à bord, ATIS, piste</td>
+              <td data-l="Ensuite">Vent, QNH</td>
+            </tr>
+            <tr>
+              <td data-l="Phase">Parking, départ en navigation</td>
+              <td data-l="En premier">Avion, personnes à bord, ATIS, destination</td>
+              <td data-l="Ensuite">Piste, vent, QNH</td>
+            </tr>
+            <tr>
+              <td data-l="Phase">Parking, auto-information</td>
+              <td data-l="En premier">Avion, piste, fréquence</td>
+              <td data-l="Ensuite">Vent, QNH, personnes à bord</td>
+            </tr>
+            <tr>
+              <td data-l="Phase">Point d'attente et circuit</td>
+              <td data-l="En premier">Piste, vent</td>
+              <td data-l="Ensuite">Avion, ATIS, QNH</td>
+            </tr>
+            <tr>
+              <td data-l="Phase">En route avec le SIV</td>
+              <td data-l="En premier">Destination, altitude, estimée, transpondeur une fois reçu</td>
+              <td data-l="Ensuite">Avion, provenance</td>
+            </tr>
+            <tr>
+              <td data-l="Phase">Arrivée</td>
+              <td data-l="En premier">Provenance, altitude, estimée, ATIS</td>
+              <td data-l="Ensuite">Avion, piste, vent</td>
+            </tr>
+          </tbody>
+        </table>
+        <ul>
+          <li>L'indicatif reste toujours en haut&nbsp;: il est dans presque tous les messages.</li>
+          <li>«&nbsp;Toutes les données&nbsp;» ouvre la liste complète, toujours dans le même ordre.</li>
+          <li>La fiche garde la même hauteur&nbsp;: la carte ne bouge pas.</li>
+          <li><strong>Le tri suit la phase, pas le message.</strong> Trier par message donnerait la réponse.</li>
+        </ul>
+        <h2 id="iteration-5">4. Les trois niveaux</h2>
+        <p>Entraînement est l'écran du point 1. Voici les deux autres, au même message.</p>
+        <h3 id="iteration-6">Apprentissage</h3>
+        <figure class="schema">
+          <div class="scroll" tabindex="0">
+            <img src="4-apprentissage.webp" width="1800" height="1126" alt="Schéma&nbsp;: apprentissage" loading="lazy" />
+          </div>
+          <figcaption>Apprentissage</figcaption>
+        </figure>
+        <ol>
+          <li>Le niveau se choisit avant le vol, sur une ligne à côté du mode charge.</li>
+          <li>Les éléments à dire sont listés dans l'ordre. L'élève doit encore trouver les mots.</li>
+          <li>Les données utiles à ce message sont repérées dans la fiche.</li>
+        </ol>
+        <h3 id="iteration-7">Simulation</h3>
+        <figure class="schema">
+          <div class="scroll" tabindex="0">
+            <img src="4-simulation.webp" width="1800" height="1126" alt="Schéma&nbsp;: simulation" loading="lazy" />
+          </div>
+          <figcaption>Simulation</figcaption>
+        </figure>
+        <ol>
+          <li>Le lieu seul, sans la phrase qui dit quoi faire.</li>
+          <li>La voix de la station, sans son texte.</li>
+          <li>«&nbsp;Fréquence libre&nbsp;» remplace «&nbsp;À vous de parler&nbsp;»&nbsp;: l'élève décide de prendre la parole.</li>
+          <li>La fiche est repliée. La carte reste, car elle remplace le regard dehors.</li>
+        </ol>
+        <h3 id="iteration-8">Ce qui change, ligne par ligne</h3>
+        <table class="stack">
+          <thead>
+            <tr>
+              <th></th>
+              <th>Apprentissage</th>
+              <th>Entraînement (l'appli actuelle)</th>
+              <th>Simulation</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td data-l="">Situation</td>
+              <td data-l="Apprentissage">Lieu et phrase</td>
+              <td data-l="Entraînement (l&#x27;appli actuelle)">Lieu et phrase</td>
+              <td data-l="Simulation">Lieu seul</td>
+            </tr>
+            <tr>
+              <td data-l="">Message de la station</td>
+              <td data-l="Apprentissage">Voix et texte</td>
+              <td data-l="Entraînement (l&#x27;appli actuelle)">Voix et texte</td>
+              <td data-l="Simulation">Voix seule</td>
+            </tr>
+            <tr>
+              <td data-l="">Éléments à dire</td>
+              <td data-l="Apprentissage">Listés dans l'ordre</td>
+              <td data-l="Entraînement (l&#x27;appli actuelle)">Non affichés</td>
+              <td data-l="Simulation">Non affichés</td>
+            </tr>
+            <tr>
+              <td data-l="">Fiche de vol</td>
+              <td data-l="Apprentissage">Triée, données du message repérées</td>
+              <td data-l="Entraînement (l&#x27;appli actuelle)">Triée</td>
+              <td data-l="Simulation">Repliée</td>
+            </tr>
+            <tr>
+              <td data-l="">Carte</td>
+              <td data-l="Apprentissage">Ouverte</td>
+              <td data-l="Entraînement (l&#x27;appli actuelle)">Ouverte</td>
+              <td data-l="Simulation">Ouverte</td>
+            </tr>
+            <tr>
+              <td data-l="">Invitation à parler</td>
+              <td data-l="Apprentissage">«&nbsp;À vous de parler&nbsp;»</td>
+              <td data-l="Entraînement (l&#x27;appli actuelle)">«&nbsp;À vous de parler&nbsp;»</td>
+              <td data-l="Simulation">«&nbsp;Fréquence libre&nbsp;»</td>
+            </tr>
+            <tr>
+              <td data-l="">Aide</td>
+              <td data-l="Apprentissage">Phrase entière, Passer</td>
+              <td data-l="Entraînement (l&#x27;appli actuelle)">Indice, Passer, Voir la réponse</td>
+              <td data-l="Simulation">Passer, sans voir la réponse</td>
+            </tr>
+            <tr>
+              <td data-l="">Correction</td>
+              <td data-l="Apprentissage">Immédiate</td>
+              <td data-l="Entraînement (l&#x27;appli actuelle)">Immédiate</td>
+              <td data-l="Simulation">Au débriefing</td>
+            </tr>
+            <tr>
+              <td data-l="">Résultat des phases</td>
+              <td data-l="Apprentissage">Affiché</td>
+              <td data-l="Entraînement (l&#x27;appli actuelle)">Affiché</td>
+              <td data-l="Simulation">Au débriefing</td>
+            </tr>
+            <tr>
+              <td data-l="">Échanges précédents</td>
+              <td data-l="Apprentissage">À un clic</td>
+              <td data-l="Entraînement (l&#x27;appli actuelle)">À un clic</td>
+              <td data-l="Simulation">Au débriefing</td>
+            </tr>
+          </tbody>
+        </table>
+        <p>Les places ne changent jamais d'un niveau à l'autre. L'élève ne réapprend pas l'écran&nbsp;: il perd des appuis.</p>
+        <p>Simulation demande le son. Sans son, l'appli propose Entraînement.</p>
+        <h2 id="iteration-9">5. La correction</h2>
+        <figure class="schema">
+          <div class="scroll" tabindex="0">
+            <img src="5-correction.webp" width="1800" height="1125" alt="Schéma&nbsp;: correction" loading="lazy" />
+          </div>
+          <figcaption>Correction</figcaption>
+        </figure>
+        <ol>
+          <li><strong>Le message reçu reste entier</strong>, à la même place.</li>
+          <li>
+            <strong>La phrase de l'élève reste intacte.</strong> Aujourd'hui, l'étiquette de l'oubli s'insère entre ses mots et décale la
+            phrase. Ici, un repère numéroté se pose sans rien pousser.
+          </li>
+          <li>
+            <strong>Les erreurs d'abord</strong>, juste sous la phrase, avec le même numéro. La première est ouverte, avec le pourquoi et la
+            source. Les autres tiennent sur une ligne.
+          </li>
+          <li><strong>Les éléments justes sont repliés.</strong> «&nbsp;Afficher&nbsp;» les souligne dans la phrase.</li>
+        </ol>
+        <ul>
+          <li>
+            <strong>Déduit</strong> et <strong>non entendu</strong> ne sont jamais repliés&nbsp;: l'élève doit les voir, ou répondre
+            «&nbsp;Je l'ai dit&nbsp;» ou «&nbsp;Je l'ai oublié&nbsp;».
+          </li>
+          <li>Quand il redit son message, l'explication se replie. Il reste «&nbsp;À corriger&nbsp;: rappel en vent arrière&nbsp;».</li>
+          <li>«&nbsp;Revoir le 1er&nbsp;» rappelle son essai précédent, gardé seulement dans la page.</li>
+        </ul>
+        <p>
+          Essai du cas le plus long, un message d'arrivée avec trois erreurs&nbsp;: tout tient en 1440 × 900. En 1280 × 720, le volet de
+          droite défile de 46 px&nbsp;; le message reçu et l'orbe restent fixes.
+        </p>
+        <h2 id="iteration-10">6. Le mode charge</h2>
+        <figure class="schema">
+          <div class="scroll" tabindex="0">
+            <img src="6-charge.webp" width="1800" height="1126" alt="Schéma&nbsp;: mode charge" loading="lazy" />
+          </div>
+          <figcaption>Mode charge</figcaption>
+        </figure>
+        <ol>
+          <li><strong>Les instruments passent au centre de l'écran</strong>, juste sous l'échange et au-dessus de l'orbe.</li>
+          <li>La correction arrive dessous, toujours à droite.</li>
+        </ol>
+        <table class="stack">
+          <thead>
+            <tr>
+              <th>Distance entre les instruments et…</th>
+              <th>Schéma précédent</th>
+              <th>Nouveau schéma</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td data-l="Distance entre les instruments et…">le message reçu</td>
+              <td data-l="Schéma précédent">436 px</td>
+              <td data-l="Nouveau schéma">170 px</td>
+            </tr>
+            <tr>
+              <td data-l="Distance entre les instruments et…">l'orbe</td>
+              <td data-l="Schéma précédent">656 px</td>
+              <td data-l="Nouveau schéma">377 px</td>
+            </tr>
+          </tbody>
+        </table>
+        <figure class="schema">
+          <div class="scroll" tabindex="0">
+            <img src="6-autres-charges.webp" width="1775" height="665" alt="Schéma&nbsp;: les quatre autres charges" loading="lazy" />
+          </div>
+          <figcaption>Les quatre autres charges</figcaption>
+        </figure>
+        <p>Les cinq charges entrent dans la même bande, avec leurs composants et leurs niveaux actuels.</p>
+        <p>
+          <strong>Tenue d'assiette&nbsp;:</strong> elle se joue à la souris seulement. La version iPhone, par inclinaison, est déjà prévue
+          (tâche 3.16). D'ici là, il vaut mieux ne pas proposer cette charge sur téléphone&nbsp;: elle s'affiche, mais ne répond pas au
+          doigt.
+        </p>
+        <h2 id="iteration-11">7. La voix et le clavier</h2>
+        <figure class="schema">
+          <div class="scroll" tabindex="0">
+            <img src="7-voix.webp" width="2125" height="1111" alt="Schéma&nbsp;: les gestes de l&#x27;orbe" loading="lazy" />
+          </div>
+          <figcaption>Les gestes de l'orbe</figcaption>
+        </figure>
+        <table class="stack">
+          <thead>
+            <tr>
+              <th>Geste</th>
+              <th>Effet</th>
+              <th>Aujourd'hui</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td data-l="Geste">Maintenir l'orbe ou Espace</td>
+              <td data-l="Effet">Parler&nbsp;; relâcher envoie</td>
+              <td data-l="Aujourd&#x27;hui"><strong>Nouveau</strong></td>
+            </tr>
+            <tr>
+              <td data-l="Geste">Appui bref sur l'orbe ou Espace</td>
+              <td data-l="Effet">Le micro reste ouvert&nbsp;; un second appui envoie</td>
+              <td data-l="Aujourd&#x27;hui">Existe</td>
+            </tr>
+            <tr>
+              <td data-l="Geste">Clavier, ou clic dans «&nbsp;Votre message&nbsp;»</td>
+              <td data-l="Effet">Écrire&nbsp;; Entrée envoie</td>
+              <td data-l="Aujourd&#x27;hui">Existe, dans un champ à part</td>
+            </tr>
+            <tr>
+              <td data-l="Geste">Échap ou Annuler</td>
+              <td data-l="Effet">Abandonner sans envoyer</td>
+              <td data-l="Aujourd&#x27;hui">Bouton seulement</td>
+            </tr>
+          </tbody>
+        </table>
+        <p>
+          Aucun réglage&nbsp;: la durée de l'appui suffit à distinguer les deux gestes (un tiers de seconde). L'écran dit
+          «&nbsp;Relâchez&nbsp;» ou « Appuyez encore&nbsp;» selon le geste en cours.
+        </p>
+        <h2 id="iteration-12">8. Sur téléphone</h2>
+        <figure class="schema">
+          <div class="scroll" tabindex="0">
+            <img
+              src="8-telephone.webp"
+              width="2040"
+              height="1056"
+              alt="Schéma&nbsp;: téléphone, à vous, émission, correction, mode charge"
+              loading="lazy"
+            />
+          </div>
+          <figcaption>Téléphone, à vous, émission, correction, mode charge</figcaption>
+        </figure>
+        <p>
+          Même ordre, de haut en bas&nbsp;: reçu, réponse, correction, orbe. Le bandeau du haut affiche les données de la phase. Avec une
+          charge, la phrase de situation s'efface et l'explication s'ouvre à la demande.
+        </p>
+        <h2 id="iteration-13">À valider séparément&nbsp;: la pédagogie</h2>
+        <p>
+          Ces choix changent ce que vit l'élève. Aucun ne touche l'analyse des messages&nbsp;; les points 1 à 4 touchent le déroulé de la
+          séance et le bilan.
+        </p>
+        <table class="stack">
+          <thead>
+            <tr>
+              <th></th>
+              <th>Question</th>
+              <th>Ma recommandation</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td data-l=""><strong>1</strong></td>
+              <td data-l="Question">Créer trois niveaux, l'appli actuelle devenant Entraînement&nbsp;?</td>
+              <td data-l="Ma recommandation"><strong>Oui.</strong> Apprentissage à la première séance, puis le dernier choix est gardé</td>
+            </tr>
+            <tr>
+              <td data-l=""><strong>2</strong></td>
+              <td data-l="Question">En Apprentissage, compter une réussite comme «&nbsp;aidée&nbsp;»&nbsp;?</td>
+              <td data-l="Ma recommandation"><strong>Oui.</strong> Sinon l'élève paraît maîtriser ce qu'il a lu</td>
+            </tr>
+            <tr>
+              <td data-l=""><strong>3</strong></td>
+              <td data-l="Question">En Simulation, retirer le texte, les aides et la correction en vol&nbsp;?</td>
+              <td data-l="Ma recommandation"><strong>Oui</strong>, en la conseillant après une première réussite sans aide</td>
+            </tr>
+            <tr>
+              <td data-l=""><strong>4</strong></td>
+              <td data-l="Question">En Simulation, laisser le vol continuer même si le message est faux&nbsp;?</td>
+              <td data-l="Ma recommandation"><strong>Oui, avec la mention permanente «&nbsp;Corrigé au débriefing&nbsp;»</strong></td>
+            </tr>
+            <tr>
+              <td data-l=""><strong>5</strong></td>
+              <td data-l="Question">Ajouter le maintien pour parler&nbsp;?</td>
+              <td data-l="Ma recommandation"><strong>Oui</strong>, l'appui bref restant possible</td>
+            </tr>
+          </tbody>
+        </table>
+        <p>
+          <strong>Le point 4 est le plus délicat.</strong> Le moteur n'a pas de phrase validée pour qu'un contrôleur relève une erreur. Il
+          répondra donc comme si le message était juste. Un vrai contrôleur corrigerait. L'autre choix est de ne pas livrer Simulation avant
+          d'avoir ces phrases, tirées du Manuel DSNA.
+        </p>
+        <h2 id="iteration-14">La suite</h2>
+        <p>
+          Après votre accord, je réalise en local deux écrans avec le vrai style de Phraseo, sur ordinateur et téléphone&nbsp;: «&nbsp;à
+          vous de parler&nbsp;» et «&nbsp;correction&nbsp;». Les niveaux et le maintien n'y entrent que si vous les avez validés.
+        </p>
+        <p>
+          <strong>Non vérifié&nbsp;:</strong> aucun élève n'a vu ces écrans, et rien n'est essayé sur un vrai iPhone. Les mesures portent
+          sur les schémas, pas sur l'appli.
+        </p>
+
+        <footer style="margin-top: 64px; padding-top: 20px; border-top: 1px solid var(--line); font-size: 14px; color: var(--mute)">
+          <p><a href="../">Tous les écrans</a></p>
+          <p>
+            Schémas de travail, hors de l'application. Outil d'entraînement — ne pas utiliser pour la préparation ou la conduite d'un vol.
+            Fréquences et pistes&nbsp;: SIA (Licence Ouverte), cycle AIRAC du 29 octobre 2026. Police Inter, licence OFL 1.1.
+          </p>
+        </footer>
+      </main>
+    </div>
+  </body>
+</html>
