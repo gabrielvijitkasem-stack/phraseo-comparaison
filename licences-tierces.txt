@@ -1,5 +1,5 @@
 Phraseo : bibliothèques tierces et leurs licences
-Généré le 2026-12-22 à partir de package-lock.json (150 bibliothèques).
+Généré le 2026-12-23 à partir de package-lock.json (150 bibliothèques).
 Polices, modèle de reconnaissance vocale, composants d'interface et données : voir la page /licences du site.
 
 ==============================================================================
